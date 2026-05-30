@@ -1,0 +1,105 @@
+scenarios:
+  - name: cpu_saturation
+    label: crash
+    command: "stress-ng --cpu 0 --cpu-load 95 --timeout 60s"
+    duration: 70
+
+  - name: memory_exhaustion
+    label: crash
+    command: "stress-ng --vm 2 --vm-bytes 400M --timeout 60s"
+    duration: 70
+
+  - name: disk_pressure
+    label: crash
+    command: "stress-ng --hdd 2 --hdd-bytes 1G --timeout 60s"
+    duration: 70
+
+  - name: io_saturation
+    label: degrading
+    command: "stress-ng --io 4 --timeout 60s"
+    duration: 70
+
+  - name: mixed_cpu_mem
+    label: crash
+    command: "stress-ng --cpu 2 --vm 1 --vm-bytes 300M --timeout 60s"
+    duration: 70
+
+  - name: network_latency
+    label: degrading
+    command: "tc qdisc add dev eth0 root netem delay 500ms && sleep 60"
+    duration: 70
+
+  - name: packet_loss
+    label: degrading
+    command: "tc qdisc add dev eth0 root netem loss 30% && sleep 60"
+    duration: 70
+
+  - name: dns_failure
+    label: crash
+    command: "echo '0.0.0.0 cluster.local' >> /etc/hosts && sleep 60"
+    duration: 70
+
+  - name: fork_bomb_mild
+    label: crash
+    command: "stress-ng --fork 32 --timeout 30s"
+    duration: 40
+
+  - name: file_descriptor_exhaust
+    label: degrading
+    command: "stress-ng --open 1000 --timeout 60s"
+    duration: 70
+
+  - name: cpu_throttle
+    label: degrading
+    command: "stress-ng --cpu 1 --cpu-load 60 --timeout 60s"
+    duration: 70
+
+  - name: memory_leak_sim
+    label: crash
+    command: "stress-ng --vm 1 --vm-bytes 450M --vm-keep --timeout 60s"
+    duration: 70
+
+  - name: ddos_traffic
+    label: crash
+    command: "stress-ng --udp 4 --timeout 60s"
+    duration: 70
+
+  - name: stable_baseline_1
+    label: stable
+    command: "sleep 60"
+    duration: 70
+
+  - name: stable_baseline_2
+    label: stable
+    command: "sleep 60"
+    duration: 70
+
+  - name: stable_baseline_3
+    label: stable
+    command: "sleep 60"
+    duration: 70
+
+  - name: stable_baseline_4
+    label: stable
+    command: "sleep 60"
+    duration: 70
+
+  - name: stable_baseline_5
+    label: stable
+    command: "sleep 60"
+    duration: 70
+
+  - name: stable_baseline_6
+    label: stable
+    command: "sleep 60"
+    duration: 70
+
+  - name: stable_baseline_7
+    label: stable
+    command: "sleep 60"
+    duration: 70
+
+  - name: stable_baseline_8
+    label: stable
+    command: "sleep 60"
+    duration: 70
